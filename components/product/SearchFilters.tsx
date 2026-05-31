@@ -105,7 +105,9 @@ export default function SearchFilters({
           <span className={styles.selectArrow}>▾</span>
         </div>
       </div>
+   
 
+   
       {/* Category pills */}
       <div className={styles.group}>
         <p className={styles.label}>Category</p>
