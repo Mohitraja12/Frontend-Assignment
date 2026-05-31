@@ -1,0 +1,125 @@
+.page {
+  min-height: 70vh;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+/* Page Header */
+.pageHeader {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-6) 0 0;
+  margin-bottom: var(--space-6);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-accent);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  margin-bottom: var(--space-4);
+}
+
+.breadcrumb a {
+  color: var(--color-gold-muted);
+  transition: color var(--transition-fast);
+}
+
+.breadcrumb a:hover {
+  color: var(--color-gold);
+}
+
+.sep {
+  color: var(--color-border-light);
+  font-size: 8px;
+}
+
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-ivory);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-5);
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold-muted), transparent);
+}
+
+/* Filters row */
+.filtersRow {
+  margin-bottom: var(--space-6);
+}
+
+.filtersSkeleton {
+  height: 80px;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+/* Empty state */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-10) var(--space-5);
+  gap: var(--space-4);
+}
+
+.emptyIcon {
+  font-size: 48px;
+  color: var(--color-border);
+  line-height: 1;
+}
+
+.emptyTitle {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--color-ivory-muted);
+  letter-spacing: 0.05em;
+}
+
+.emptyDesc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--color-text-muted);
+  max-width: 440px;
+  line-height: 1.7;
+}
+
+.emptyLink {
+  font-family: var(--font-accent);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold-muted);
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+  margin-top: var(--space-3);
+}
+
+.emptyLink:hover {
+  background: rgba(201,151,58,0.08);
+}
+
+/* Error state is similar to empty */
+@media (max-width: 600px) {
+  .filtersRow { overflow-x: auto; }
+}

@@ -1,0 +1,277 @@
+/* ============================================
+   THEME: Lumière Grand Emporium
+   Champagne & Ivory Edition - 2025
+   ============================================ */
+
+:root {
+  /* --- Color Palette - Unique Champagne & Ivory --- */
+  --color-bg:            #fdfbf7;
+  --color-surface:       #ffffff;
+  --color-surface-2:     #faf7f0;
+  --color-surface-3:     #f5efe3;
+  --color-border:        #e8dfd1;
+  --color-border-light:  #f0e9df;
+  --color-border-gold:   #e8c86a;
+
+  /* Primary Gold - Warm & Elegant */
+  --color-gold:          #d4af37;
+  --color-gold-light:    #e8c86a;
+  --color-gold-muted:    #b8962e;
+  --color-gold-soft:     #f5e8c8;
+  --color-gold-pale:     #faf3e0;
+  
+  /* Secondary - Rose Gold Accent */
+  --color-rose:          #e8b4b8;
+  --color-rose-dark:     #c98a8f;
+  --color-rose-light:    #f5d4d6;
+  
+  /* Accent - Deep Burgundy */
+  --color-burgundy:      #722f37;
+  --color-burgundy-light:#8b3a45;
+  
+  /* Text Colors */
+  --color-ivory:         #2c2418;
+  --color-ivory-muted:   #5c4a30;
+  --color-text:          #2c2418;
+  --color-text-muted:    #8b7355;
+  --color-text-faint:    #c4b5a0;
+  
+  /* Status Colors */
+  --color-success:       #2d6a4f;
+  --color-success-light: #40916c;
+  --color-error:         #b23c1c;
+  --color-error-light:   #d55c3c;
+  --color-warning:       #e67e22;
+  
+  /* Shadows */
+  --shadow-sm:     0 1px 2px rgba(0,0,0,0.02);
+  --shadow-md:     0 2px 8px rgba(0,0,0,0.04);
+  --shadow-lg:     0 4px 16px rgba(0,0,0,0.06);
+  --shadow-xl:     0 8px 32px rgba(0,0,0,0.08);
+  --shadow-gold:   0 0 20px rgba(212, 175, 55, 0.08);
+  --shadow-glow:   0 0 40px rgba(212, 175, 55, 0.12);
+
+  /* --- Typography --- */
+  --font-display:  'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body:     'Cormorant', 'Garamond', Georgia, serif;
+  --font-accent:   'Montserrat', 'Helvetica Neue', sans-serif;
+  --font-serif:    'Times New Roman', Georgia, serif;
+
+  /* --- Spacing --- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* --- Radii --- */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* --- Transitions --- */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+  --transition-bounce: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Layout --- */
+  --max-width: 1440px;
+  --header-height: 80px;
+  --sidebar-width: 280px;
+}
+
+/* ============================================
+   GLOBAL RESET & BASE STYLES
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  background: var(--color-bg);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(114, 47, 55, 0.01) 0%, transparent 50%);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-surface-2); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb { background: var(--color-gold-muted); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+/* Selection */
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ivory);
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+/* Images */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Buttons & Inputs */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Focus States */
+*:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.container-fluid {
+  max-width: 100%;
+  padding: 0 var(--space-6);
+}
+
+.section {
+  padding: var(--space-8) 0;
+}
+
+.section-sm {
+  padding: var(--space-6) 0;
+}
+
+.section-lg {
+  padding: var(--space-10) 0;
+}
+
+/* Dividers */
+.divider-gold {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.divider-rose {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-rose), transparent);
+}
+
+.divider-double {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--color-gold), var(--color-gold) 4px, transparent 4px, transparent 12px);
+}
+
+/* Ornaments */
+.ornament {
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+}
+
+.ornament-rose {
+  color: var(--color-rose);
+}
+
+/* Text Styles */
+.text-gold {
+  color: var(--color-gold);
+}
+
+.text-rose {
+  color: var(--color-rose);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+/* Loading Shimmer */
+.shimmer {
+  background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-surface-2) 50%, var(--color-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+  
+  .section {
+    padding: var(--space-6) 0;
+  }
+  
+  .section-lg {
+    padding: var(--space-8) 0;
+  }
+}

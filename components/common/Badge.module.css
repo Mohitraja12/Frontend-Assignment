@@ -1,0 +1,36 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-accent);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 400;
+  border: 1px solid;
+}
+
+.gold {
+  color: var(--color-gold);
+  border-color: var(--color-gold-muted);
+  background: rgba(201, 151, 58, 0.08);
+}
+
+.crimson {
+  color: #e57a8a;
+  border-color: var(--color-crimson-light);
+  background: rgba(139, 26, 46, 0.2);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.success {
+  color: #6dbf8c;
+  border-color: #4a8c5c;
+  background: rgba(74, 140, 92, 0.12);
+}
